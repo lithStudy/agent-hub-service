@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mufeng.agenthub.biz.dal.hmschemegraph.mapper.SolutionGenerationRecordMapper">
+    
+    <resultMap id="BaseResultMap" type="com.mufeng.agenthub.biz.dal.hmschemegraph.po.SolutionGenerationRecordPO">
+        <id column="pk_id" property="pkId"/>
+        <result column="id" property="id"/>
+        <result column="prompt" property="prompt"/>
+        <result column="placeholder_vars" property="placeholderVars"/>
+        <result column="generation_result" property="generationResult"/>
+        <result column="model_name" property="modelName"/>
+        <result column="generation_time" property="generationTime"/>
+        <result column="status" property="status"/>
+        <result column="error_message" property="errorMessage"/>
+        <result column="batch_identifier" property="batchIdentifier"/>
+        <result column="gmt_created" property="gmtCreated"/>
+        <result column="gmt_modified" property="gmtModified"/>
+        <result column="gmt_deleted" property="gmtDeleted"/>
+        <result column="is_deleted" property="isDeleted"/>
+    </resultMap>
+    
+    <sql id="Base_Column_List">
+        pk_id, id, prompt, placeholder_vars, generation_result, model_name, generation_time,
+        status, error_message, batch_identifier, gmt_created, gmt_modified, gmt_deleted, is_deleted
+    </sql>
+    
+    <insert id="insert" parameterType="com.mufeng.agenthub.biz.dal.hmschemegraph.po.SolutionGenerationRecordPO"
+            useGeneratedKeys="true" keyProperty="pkId">
+        INSERT INTO graphscheme_solution_generation_record (
+            id, prompt, placeholder_vars, generation_result, model_name, generation_time,
+            status, error_message, gmt_created, gmt_modified, is_deleted, batch_identifier
+        ) VALUES (
+            #{id}, #{prompt}, #{placeholderVars}, #{generationResult}, #{modelName}, #{generationTime},
+            #{status}, #{errorMessage}, #{gmtCreated}, #{gmtModified}, 0, #{batchIdentifier}
+        )
+    </insert>
+    
+    <update id="updateById" parameterType="com.mufeng.agenthub.biz.dal.hmschemegraph.po.SolutionGenerationRecordPO">
+        UPDATE graphscheme_solution_generation_record
+        <set>
+            <if test="prompt != null">prompt = #{prompt},</if>
+            <if test="placeholderVars != null">placeholder_vars = #{placeholderVars},</if>
+            <if test="generationResult != null">generation_result = #{generationResult},</if>
+            <if test="modelName != null">model_name = #{modelName},</if>
+            <if test="generationTime != null">generation_time = #{generationTime},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="errorMessage != null">error_message = #{errorMessage},</if>
+            <if test="gmtModified != null">gmt_modified = #{gmtModified},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+    
+    <update id="deleteById">
+        UPDATE graphscheme_solution_generation_record
+        SET gmt_deleted = #{gmtDeleted},
+            gmt_modified = #{gmtDeleted},
+            is_deleted = 1
+        WHERE id = #{id}
+    </update>
+    
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM graphscheme_solution_generation_record
+        WHERE id = #{id}
+          AND is_deleted = 0
+    </select>
+    
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM graphscheme_solution_generation_record
+        WHERE is_deleted = 0
+        <if test="status != null">
+            AND status = #{status}
+        </if>
+        ORDER BY gmt_created DESC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+    
+    <select id="count" resultType="int">
+        SELECT COUNT(*)
+        FROM graphscheme_solution_generation_record
+        WHERE is_deleted = 0
+        <if test="status != null">
+            AND status = #{status}
+        </if>
+    </select>
+    
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM graphscheme_solution_generation_record
+        WHERE is_deleted = 0
+        ORDER BY gmt_created DESC
+        limit 20
+    </select>
+</mapper>
+

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mufeng.agenthub.biz.dal.hmschemegraph.mapper.ClassPropertyDefinitionMapper">
+    
+    <resultMap id="BaseResultMap" type="com.mufeng.agenthub.biz.dal.hmschemegraph.po.ClassPropertyDefinitionPO">
+        <id column="pk_id" property="pkId"/>
+        <result column="id" property="id"/>
+        <result column="class_id" property="classId"/>
+        <result column="property_key" property="propertyKey"/>
+        <result column="property_display" property="propertyDisplay"/>
+        <result column="gmt_created" property="gmtCreated"/>
+        <result column="gmt_modified" property="gmtModified"/>
+        <result column="gmt_deleted" property="gmtDeleted"/>
+    </resultMap>
+    
+    <sql id="Base_Column_List">
+        pk_id, id, class_id, property_key, property_display,
+        gmt_created, gmt_modified, gmt_deleted, is_deleted
+    </sql>
+    
+    <insert id="insert" parameterType="com.mufeng.agenthub.biz.dal.hmschemegraph.po.ClassPropertyDefinitionPO"
+            useGeneratedKeys="true" keyProperty="pkId">
+        INSERT INTO graphscheme_class_property_definition (
+            id, class_id, property_key, property_display,
+            gmt_created, gmt_modified,  is_deleted
+        ) VALUES (
+            #{id}, #{classId}, #{propertyKey}, #{propertyDisplay},
+            #{gmtCreated}, #{gmtModified},  0
+        )
+    </insert>
+    
+    <insert id="batchInsert" parameterType="java.util.List">
+        INSERT INTO graphscheme_class_property_definition (
+            id, class_id, property_key, property_display,
+            gmt_created, gmt_modified,  is_deleted
+        ) VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.id}, #{item.classId}, #{item.propertyKey}, #{item.propertyDisplay},
+             #{item.gmtCreated}, #{item.gmtModified},  0)
+        </foreach>
+    </insert>
+    
+    <update id="updateById" parameterType="com.mufeng.agenthub.biz.dal.hmschemegraph.po.ClassPropertyDefinitionPO">
+        UPDATE graphscheme_class_property_definition
+        <set>
+            <if test="classId != null">class_id = #{classId},</if>
+            <if test="propertyKey != null">property_key = #{propertyKey},</if>
+            <if test="propertyDisplay != null">property_display = #{propertyDisplay},</if>
+            <if test="gmtModified != null">gmt_modified = #{gmtModified},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+    
+    <update id="deleteById">
+        UPDATE graphscheme_class_property_definition
+        SET gmt_deleted = #{gmtDeleted},
+            gmt_modified = #{gmtDeleted},
+            is_deleted = 1
+        WHERE id = #{id}
+    </update>
+    
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM graphscheme_class_property_definition
+        WHERE id = #{id}
+    </select>
+    
+    <select id="selectByClassId" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM graphscheme_class_property_definition
+        WHERE class_id = #{classId}
+          AND is_deleted = 0
+        ORDER BY id
+    </select>
+    
+    <select id="selectByClassIds" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM graphscheme_class_property_definition
+        WHERE class_id IN
+        <foreach collection="classIds" item="classId" open="(" separator="," close=")">
+            #{classId}
+        </foreach>
+          AND is_deleted = 0
+        ORDER BY class_id, id
+    </select>
+    
+</mapper>
+

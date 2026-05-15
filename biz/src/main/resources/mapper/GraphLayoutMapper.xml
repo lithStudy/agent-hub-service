@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mufeng.agenthub.biz.dal.hmschemegraph.mapper.GraphLayoutMapper">
+
+    <resultMap id="graphLayoutResultMap" type="com.mufeng.agenthub.biz.dal.hmschemegraph.po.GraphLayoutPO">
+        <id column="pk_id" property="pkId"/>
+        <result column="id" property="id"/>
+        <result column="namespace_id" property="namespaceId"/>
+        <result column="layout_data" property="layoutData"/>
+        <result column="gmt_created" property="gmtCreated"/>
+        <result column="gmt_modified" property="gmtModified"/>
+        <result column="gmt_deleted" property="gmtDeleted"/>
+        <result column="is_deleted" property="isDeleted"/>
+    </resultMap>
+
+    <!-- 插入布局 -->
+    <insert id="insert" parameterType="com.mufeng.agenthub.biz.dal.hmschemegraph.po.GraphLayoutPO">
+        INSERT INTO graphscheme_graph_layout (id, namespace_id, layout_data, gmt_created, gmt_modified, gmt_deleted, is_deleted)
+        VALUES (#{id}, #{namespaceId}, #{layoutData}, #{gmtCreated}, #{gmtModified}, #{gmtDeleted}, #{isDeleted})
+    </insert>
+
+    <!-- 根据ID更新布局数据 -->
+    <update id="updateById" parameterType="com.mufeng.agenthub.biz.dal.hmschemegraph.po.GraphLayoutPO">
+        UPDATE graphscheme_graph_layout SET
+            layout_data = #{layoutData},
+            gmt_modified = #{gmtModified}
+        WHERE id = #{id} AND is_deleted = 0
+    </update>
+
+    <!-- 根据命名空间ID查询布局 -->
+    <select id="selectByNamespaceId" resultMap="graphLayoutResultMap">
+        SELECT * FROM graphscheme_graph_layout WHERE namespace_id = #{namespaceId} AND is_deleted = 0
+    </select>
+
+    <!-- 根据命名空间ID删除布局（逻辑删除） -->
+    <update id="deleteByNamespaceId">
+        UPDATE graphscheme_graph_layout SET
+            gmt_deleted = #{gmtDeleted},
+            is_deleted = #{isDeleted}
+        WHERE namespace_id = #{namespaceId} AND is_deleted = 0
+    </update>
+
+</mapper>
+
+
+
+
+
+
+
+

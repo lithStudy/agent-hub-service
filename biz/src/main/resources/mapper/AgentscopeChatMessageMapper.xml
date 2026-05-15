@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mufeng.agenthub.biz.dal.mainagent.AgentscopeChatMessageMapper">
+
+    <resultMap id="BaseResultMap" type="com.mufeng.agenthub.biz.dal.mainagent.po.AgentscopeChatMessagePO">
+        <result property="pkId" column="pk_id" jdbcType="INTEGER"/>
+        <result property="id" column="id" jdbcType="VARCHAR"/>
+        <result property="userId" column="user_id" jdbcType="VARCHAR"/>
+        <result property="threadId" column="thread_id" jdbcType="VARCHAR"/>
+        <result property="runId" column="run_id" jdbcType="VARCHAR"/>
+        <result property="messages" column="messages" jdbcType="VARCHAR"/>
+        <result property="agent" column="agent" jdbcType="VARCHAR"/>
+        <result property="messageTime" column="message_time" jdbcType="TIMESTAMP"/>
+        <result property="messageIndex" column="message_index" jdbcType="INTEGER"/>
+        <result property="role" column="role" jdbcType="VARCHAR"/>
+        <result property="gmtCreated" column="gmt_created" jdbcType="TIMESTAMP"/>
+        <result property="gmtModified" column="gmt_modified" jdbcType="TIMESTAMP"/>
+        <result property="gmtDeleted" column="gmt_deleted" jdbcType="TIMESTAMP"/>
+        <result property="isDeleted" column="is_deleted" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <!--表基础字段sql-->
+    <sql id="Base_Column_List">
+        pk_id
+        , id, user_id, thread_id, run_id, messages, agent, message_time, message_index, role, gmt_created, gmt_modified, gmt_deleted, is_deleted
+    </sql>
+    <sql id="base_query">
+        <trim prefix="WHERE" prefixOverrides="AND | OR">
+            is_deleted=0
+        </trim>
+        <if test="po.pkId != null">
+            and pk_id = #{po.pkId}
+        </if>
+        <if test="po.id != null and po.id != ''">
+            and id = #{po.id}
+        </if>
+        <if test="po.userId != null and po.userId != ''">
+            and user_id = #{po.userId}
+        </if>
+        <if test="po.threadId != null and po.threadId != ''">
+            and thread_id = #{po.threadId}
+        </if>
+        <if test="po.runId != null and po.runId != ''">
+            and run_id = #{po.runId}
+        </if>
+        <if test="po.messages != null and po.messages != ''">
+            and messages = #{po.messages}
+        </if>
+        <if test="po.agent != null and po.agent != ''">
+            and agent = #{po.agent}
+        </if>
+        <if test="po.messageTime != null">
+            and message_time = #{po.messageTime}
+        </if>
+        <if test="po.messageIndex != null">
+            and message_index = #{po.messageIndex}
+        </if>
+        <if test="po.role != null and po.role != ''">
+            and role = #{po.role}
+        </if>
+    </sql>
+
+    <select id="get"
+            parameterType="com.mufeng.agenthub.biz.dal.mainagent.po.AgentscopeChatMessagePO"
+            resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from agentscope_chat_message
+        <include refid="base_query"/>
+        order by gmt_modified desc
+        LIMIT 1
+    </select>
+
+    <!--列表查询-->
+    <select id="list"
+            parameterType="com.mufeng.agenthub.biz.dal.mainagent.po.AgentscopeChatMessagePO"
+            resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from agentscope_chat_message
+        <include refid="base_query"/>
+        order by message_time,message_index, pk_id
+        LIMIT 500
+    </select>
+
+    <!--分页查询-->
+    <select id="pageList"
+            parameterType="com.mufeng.agenthub.biz.dal.mainagent.po.AgentscopeChatMessagePO"
+            resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from agentscope_chat_message
+        <include refid="base_query"/>
+        order by gmt_modified desc
+        LIMIT #{pageQuery.offset}, #{pageQuery.pageSize}
+    </select>
+
+    <!--查询总数-->
+    <select id="count"
+            parameterType="com.mufeng.agenthub.biz.dal.mainagent.po.AgentscopeChatMessagePO"
+            resultType="java.lang.Long">
+        select count(*) from agentscope_chat_message
+        <include refid="base_query"/>
+    </select>
+
+
+    <!--新增数据-->
+    <insert id="insert" keyColumn="pk_id" keyProperty="pkId"
+            parameterType="com.mufeng.agenthub.biz.dal.mainagent.po.AgentscopeChatMessagePO"
+            useGeneratedKeys="true">
+        insert into agentscope_chat_message (id,
+                                             user_id,
+                                             thread_id,
+                                             run_id,
+                                             messages,
+                                             agent,
+                                             message_time,
+                                             message_index,
+                                             role,
+                                             gmt_created,
+                                             gmt_modified,
+                                             is_deleted)
+        values (#{id},
+                #{userId},
+                #{threadId},
+                #{runId},
+                #{messages},
+                #{agent},
+                #{messageTime},
+                #{messageIndex},
+                #{role},
+                now(),
+                now(),
+                0)
+    </insert>
+
+    <!--通过id修改数据-->
+    <update id="updateById">
+        update agentscope_chat_message
+        <set>
+            <if test="userId != null and userId != ''">
+                user_id = #{userId},
+            </if>
+            <if test="threadId != null and threadId != ''">
+                thread_id = #{threadId},
+            </if>
+            <if test="runId != null and runId != ''">
+                run_id = #{runId},
+            </if>
+            <if test="messages != null and messages != ''">
+                messages = #{messages},
+            </if>
+            <if test="agent != null and agent != ''">
+                agent = #{agent},
+            </if>
+            <if test="messageTime != null">
+                message_time = #{messageTime},
+            </if>
+            <if test="messageIndex != null">
+                message_index = #{messageIndex},
+            </if>
+            <if test="role != null and role != ''">
+                role = #{role},
+            </if>
+            gmt_modified = now(),
+        </set>
+        where is_deleted = 0 and id = #{id}
+    </update>
+
+    <!--通过主键删除-->
+    <delete id="deleteById">
+        update agentscope_chat_message
+        set is_deleted  = 1,
+            gmt_deleted = now()
+        where is_deleted = 0
+          and id = #{id}
+    </delete>
+
+
+</mapper>
+

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mufeng.agenthub.biz.dal.hmschemegraph.mapper.NamespaceMapper">
+
+    <resultMap id="namespaceResultMap" type="com.mufeng.agenthub.biz.dal.hmschemegraph.po.NamespacePO">
+        <id column="pk_id" property="pkId"/>
+        <result column="id" property="id"/>
+        <result column="namespace_name" property="namespaceName"/>
+        <result column="description" property="description"/>
+        <result column="gmt_created" property="gmtCreated"/>
+        <result column="gmt_modified" property="gmtModified"/>
+        <result column="gmt_deleted" property="gmtDeleted"/>
+        <result column="is_deleted" property="isDeleted"/>
+    </resultMap>
+
+    <!-- 插入命名空间 -->
+    <insert id="insert" parameterType="com.mufeng.agenthub.biz.dal.hmschemegraph.po.NamespacePO">
+        INSERT INTO graphscheme_namespace (id, namespace_name, description, gmt_created, gmt_modified, gmt_deleted, is_deleted)
+        VALUES (#{id}, #{namespaceName}, #{description}, #{gmtCreated}, #{gmtModified}, #{gmtDeleted}, #{isDeleted})
+    </insert>
+
+    <!-- 根据ID更新 -->
+    <update id="updateById" parameterType="com.mufeng.agenthub.biz.dal.hmschemegraph.po.NamespacePO">
+        UPDATE graphscheme_namespace SET
+            namespace_name = #{namespaceName},
+            description = #{description},
+            gmt_modified = #{gmtModified}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 根据ID逻辑删除 -->
+    <update id="deleteById">
+        UPDATE graphscheme_namespace SET
+            gmt_deleted = #{gmtDeleted},
+            is_deleted = #{isDeleted}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 根据ID查询 -->
+    <select id="selectById" resultMap="namespaceResultMap">
+        SELECT * FROM graphscheme_namespace WHERE id = #{id}
+    </select>
+
+    <!-- 根据命名空间名称查询（仅查询未删除的） -->
+    <select id="selectByName" resultMap="namespaceResultMap">
+        SELECT * FROM graphscheme_namespace WHERE namespace_name = #{namespaceName} AND is_deleted = 0
+    </select>
+
+    <!-- 查询所有有效的命名空间 -->
+    <select id="selectAll" resultMap="namespaceResultMap">
+        SELECT * FROM graphscheme_namespace WHERE is_deleted = 0 ORDER BY gmt_created DESC
+    </select>
+
+    <!-- 查询所有命名空间（包括已删除的） -->
+    <select id="selectAllIncludingDeleted" resultMap="namespaceResultMap">
+        SELECT * FROM graphscheme_namespace ORDER BY gmt_created DESC
+    </select>
+
+    <!-- 检查命名空间名称是否存在 -->
+    <select id="countByName" resultType="int">
+        SELECT COUNT(1) FROM graphscheme_namespace WHERE namespace_name = #{namespaceName} AND is_deleted = 0
+    </select>
+
+</mapper>

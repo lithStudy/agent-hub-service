@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mufeng.agenthub.biz.dal.hmschemegraph.mapper.RelationshipPropertyDefinitionMapper">
+    
+    <resultMap id="BaseResultMap" type="com.mufeng.agenthub.biz.dal.hmschemegraph.po.RelationshipPropertyDefinitionPO">
+        <id column="pk_id" property="pkId"/>
+        <result column="id" property="id"/>
+        <result column="relationship_id" property="relationshipId"/>
+        <result column="property_key" property="propertyKey"/>
+        <result column="property_display" property="propertyDisplay"/>
+        <result column="gmt_created" property="gmtCreated"/>
+        <result column="gmt_modified" property="gmtModified"/>
+        <result column="gmt_deleted" property="gmtDeleted"/>
+    </resultMap>
+    
+    <sql id="Base_Column_List">
+        pk_id, id, relationship_id, property_key, property_display,
+        gmt_created, gmt_modified, gmt_deleted, is_deleted
+    </sql>
+    
+    <insert id="insert" parameterType="com.mufeng.agenthub.biz.dal.hmschemegraph.po.RelationshipPropertyDefinitionPO"
+            useGeneratedKeys="true" keyProperty="pkId">
+        INSERT INTO graphscheme_relationship_property_definition (
+            id, relationship_id, property_key, property_display,
+            gmt_created, gmt_modified, gmt_deleted, is_deleted
+        ) VALUES (
+            #{id}, #{relationshipId}, #{propertyKey}, #{propertyDisplay},
+            #{gmtCreated}, #{gmtModified}, #{gmtDeleted}, 0
+        )
+    </insert>
+    
+    <insert id="batchInsert" parameterType="java.util.List">
+        INSERT INTO graphscheme_relationship_property_definition (
+            id, relationship_id, property_key, property_display,
+            gmt_created, gmt_modified, gmt_deleted, is_deleted
+        ) VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.id}, #{item.relationshipId}, #{item.propertyKey}, #{item.propertyDisplay},
+             #{item.gmtCreated}, #{item.gmtModified}, #{item.gmtDeleted}, 0)
+        </foreach>
+    </insert>
+    
+    <update id="updateById" parameterType="com.mufeng.agenthub.biz.dal.hmschemegraph.po.RelationshipPropertyDefinitionPO">
+        UPDATE graphscheme_relationship_property_definition
+        <set>
+            <if test="relationshipId != null">relationship_id = #{relationshipId},</if>
+            <if test="propertyKey != null">property_key = #{propertyKey},</if>
+            <if test="propertyDisplay != null">property_display = #{propertyDisplay},</if>
+            <if test="gmtModified != null">gmt_modified = #{gmtModified},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+    
+    <update id="deleteById">
+        UPDATE graphscheme_relationship_property_definition
+        SET gmt_deleted = #{gmtDeleted},
+            gmt_modified = #{gmtDeleted},
+            is_deleted = 1
+        WHERE id = #{id}
+    </update>
+    
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM graphscheme_relationship_property_definition
+        WHERE id = #{id}
+    </select>
+    
+    <select id="selectByRelationshipId" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM graphscheme_relationship_property_definition
+        WHERE relationship_id = #{relationshipId}
+          AND is_deleted = 0
+        ORDER BY id
+    </select>
+    
+    <select id="selectByRelationshipIds" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM graphscheme_relationship_property_definition
+        WHERE relationship_id IN
+        <foreach collection="relationshipIds" item="relationshipId" open="(" separator="," close=")">
+            #{relationshipId}
+        </foreach>
+          AND is_deleted = 0
+        ORDER BY relationship_id, id
+    </select>
+    
+</mapper>
+

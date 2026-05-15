@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mufeng.agenthub.biz.dal.hmschemegraph.mapper.ClassDefinitionMapper">
+    
+    <resultMap id="BaseResultMap" type="com.mufeng.agenthub.biz.dal.hmschemegraph.po.ClassDefinitionPO">
+        <id column="pk_id" property="pkId"/>
+        <result column="id" property="id"/>
+        <result column="namespace_id" property="namespaceId"/>
+        <result column="class_name" property="className"/>
+        <result column="description" property="description"/>
+        <result column="is_scope" property="isScope"/>
+        <result column="special_prompt" property="specialPrompt"/>
+        <result column="color" property="color"/>
+        <result column="gmt_created" property="gmtCreated"/>
+        <result column="gmt_modified" property="gmtModified"/>
+        <result column="gmt_deleted" property="gmtDeleted"/>
+    </resultMap>
+    
+    <sql id="Base_Column_List">
+        pk_id, id, namespace_id, class_name, description, is_scope, special_prompt, color,
+        gmt_created, gmt_modified, gmt_deleted, is_deleted
+    </sql>
+    
+    <insert id="insert" parameterType="com.mufeng.agenthub.biz.dal.hmschemegraph.po.ClassDefinitionPO"
+            useGeneratedKeys="true" keyProperty="pkId">
+        INSERT INTO graphscheme_class_definition (
+            id, namespace_id, class_name, description, is_scope, special_prompt, color,
+            gmt_created, gmt_modified, is_deleted
+        ) VALUES (
+            #{id}, #{namespaceId}, #{className}, #{description}, #{isScope}, #{specialPrompt}, #{color},
+            #{gmtCreated}, #{gmtModified}, 0
+        )
+    </insert>
+    
+    <update id="updateById" parameterType="com.mufeng.agenthub.biz.dal.hmschemegraph.po.ClassDefinitionPO">
+        UPDATE graphscheme_class_definition
+        <set>
+            <if test="className != null">class_name = #{className},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="isScope != null">is_scope = #{isScope},</if>
+            <if test="specialPrompt != null">special_prompt = #{specialPrompt},</if>
+            <if test="color != null">color = #{color},</if>
+            <if test="gmtModified != null">gmt_modified = #{gmtModified},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+    
+    <update id="deleteById">
+        UPDATE graphscheme_class_definition
+        SET gmt_deleted = #{gmtDeleted},
+            gmt_modified = #{gmtDeleted},
+            is_deleted = 1
+        WHERE id = #{id}
+    </update>
+    
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM graphscheme_class_definition
+        WHERE id = #{id}
+    </select>
+    
+    <select id="selectByClassName" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM graphscheme_class_definition
+        WHERE class_name = #{className}
+          AND is_deleted = 0
+    </select>
+    
+    <select id="selectByClassNameAndNamespaceId" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM graphscheme_class_definition
+        WHERE class_name = #{className}
+          AND namespace_id = #{namespaceId}
+          AND is_deleted = 0
+    </select>
+    
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM graphscheme_class_definition
+        WHERE is_deleted = 0
+        ORDER BY id
+    </select>
+    
+    <select id="selectAllScopeClasses" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM graphscheme_class_definition
+        WHERE is_scope = 1
+          AND is_deleted = 0
+        ORDER BY id
+    </select>
+    
+    <select id="selectAllScopeClassesByNamespaceId" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM graphscheme_class_definition
+        WHERE is_scope = 1
+          AND namespace_id = #{namespaceId}
+          AND is_deleted = 0
+        ORDER BY id
+    </select>
+    
+    <select id="existsByClassName" resultType="boolean">
+        SELECT COUNT(1) > 0
+        FROM graphscheme_class_definition
+        WHERE class_name = #{className}
+          AND is_deleted = 0
+    </select>
+    
+    <select id="existsByClassNameAndNamespaceId" resultType="boolean">
+        SELECT COUNT(1) > 0
+        FROM graphscheme_class_definition
+        WHERE class_name = #{className}
+          AND namespace_id = #{namespaceId}
+          AND is_deleted = 0
+    </select>
+    
+    <select id="selectByNamespaceId" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM graphscheme_class_definition
+        WHERE namespace_id = #{namespaceId}
+          AND is_deleted = 0
+        ORDER BY id
+    </select>
+    
+    <update id="updateNamespaceId">
+        UPDATE graphscheme_class_definition
+        SET namespace_id = #{newNamespaceId},
+            gmt_modified = CURRENT_TIMESTAMP
+        WHERE namespace_id = #{oldNamespaceId}
+          AND is_deleted = 0
+    </update>
+    
+</mapper>
+

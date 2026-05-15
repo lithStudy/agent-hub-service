@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.mufeng.agenthub</groupId>
+        <artifactId>agent-hub-service</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>com.mufeng.agenthub.web</artifactId>
+    <name>web</name>
+    <description>web模块</description>
+
+    <dependencies>
+
+        <!-- agent 依赖-->
+        <dependency>
+            <groupId>com.mufeng.agenthub</groupId>
+            <artifactId>com.mufeng.agenthub.agent</artifactId>
+        </dependency>
+
+        <!-- infrastructure 依赖-->
+        <dependency>
+            <groupId>com.mufeng.agenthub</groupId>
+            <artifactId>com.mufeng.agenthub.infrastructure</artifactId>
+        </dependency>
+        <!-- biz 依赖（包含数据库驱动）-->
+        <dependency>
+            <groupId>com.mufeng.agenthub</groupId>
+            <artifactId>com.mufeng.agenthub.biz</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+        </dependency>
+
+        <!-- Observability: actuator + micrometer tracing(OTel) + OTLP exporter -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-tracing-bridge-otel</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.opentelemetry</groupId>
+            <artifactId>opentelemetry-exporter-otlp</artifactId>
+        </dependency>
+
+        <!-- SpringDoc OpenAPI (Swagger) -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <finalName>agent-hub-web</finalName>
+        <plugins>
+            <!-- Spring Boot Maven Plugin -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>com.mufeng.agenthub.web.AgentHubServiceApplication</mainClass>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

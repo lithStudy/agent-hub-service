@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mufeng.agenthub.biz.dal.hmschemegraph.mapper.RelationshipGenerationRecordMapper">
+    
+    <resultMap id="BaseResultMap" type="com.mufeng.agenthub.biz.dal.hmschemegraph.po.RelationshipGenerationRecordPO">
+        <id column="pk_id" property="pkId"/>
+        <result column="id" property="id"/>
+        <result column="batch_no" property="batchNo"/>
+        <result column="start_class" property="startClass"/>
+        <result column="start_instance" property="startInstance"/>
+        <result column="end_class" property="endClass"/>
+        <result column="end_instance" property="endInstance"/>
+        <result column="relationship_type" property="relationshipType"/>
+        <result column="properties" property="properties"/>
+        <result column="review_status" property="reviewStatus"/>
+        <result column="review_comment" property="reviewComment"/>
+        <result column="reviewer" property="reviewer"/>
+        <result column="review_time" property="reviewTime"/>
+        <result column="imported" property="imported"/>
+        <result column="import_time" property="importTime"/>
+        <result column="gmt_created" property="gmtCreated"/>
+        <result column="gmt_modified" property="gmtModified"/>
+        <result column="gmt_deleted" property="gmtDeleted"/>
+        <result column="is_deleted" property="isDeleted"/>
+        <result column="data_source_id" property="dataSourceId"/>
+    </resultMap>
+    
+    <sql id="Base_Column_List">
+        pk_id, id, batch_no, start_class, start_instance, end_class, end_instance,
+        relationship_type, properties,
+        review_status, review_comment, reviewer, review_time,
+        imported, import_time,
+        gmt_created, gmt_modified, gmt_deleted, is_deleted, data_source_id
+    </sql>
+    
+    <insert id="batchInsert" parameterType="java.util.List">
+        INSERT INTO graphscheme_relationship_generation_record (
+            id, batch_no, start_class, start_instance, end_class, end_instance,
+            relationship_type, properties,
+            review_status, imported,
+            gmt_created, gmt_modified, is_deleted, data_source_id
+        ) VALUES
+        <foreach collection="list" item="item" separator=",">
+        (
+            #{item.id}, #{item.batchNo}, #{item.startClass}, #{item.startInstance},
+            #{item.endClass}, #{item.endInstance},
+            #{item.relationshipType}, #{item.properties},
+            #{item.reviewStatus}, #{item.imported},
+            #{item.gmtCreated}, #{item.gmtModified}, 0, #{item.dataSourceId}
+        )
+        </foreach>
+    </insert>
+    
+    <update id="updateById" parameterType="com.mufeng.agenthub.biz.dal.hmschemegraph.po.RelationshipGenerationRecordPO">
+        UPDATE graphscheme_relationship_generation_record
+        <set>
+            <if test="startClass != null">start_class = #{startClass},</if>
+            <if test="startInstance != null">start_instance = #{startInstance},</if>
+            <if test="endClass != null">end_class = #{endClass},</if>
+            <if test="endInstance != null">end_instance = #{endInstance},</if>
+            <if test="relationshipType != null">relationship_type = #{relationshipType},</if>
+            <if test="properties != null">properties = #{properties},</if>
+            <if test="reviewStatus != null">review_status = #{reviewStatus},</if>
+            <if test="reviewComment != null">review_comment = #{reviewComment},</if>
+            <if test="reviewer != null">reviewer = #{reviewer},</if>
+            <if test="reviewTime != null">review_time = #{reviewTime},</if>
+            <if test="imported != null">imported = #{imported},</if>
+            <if test="importTime != null">import_time = #{importTime},</if>
+            <if test="dataSourceId != null">data_source_id = #{dataSourceId},</if>
+            <if test="gmtModified != null">gmt_modified = #{gmtModified},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+    
+    <update id="deleteById">
+        UPDATE graphscheme_relationship_generation_record
+        SET gmt_deleted = #{gmtDeleted},
+            gmt_modified = #{gmtDeleted},
+            is_deleted = 1
+        WHERE id = #{id}
+    </update>
+    
+    <update id="deleteByBatchNo">
+        UPDATE graphscheme_relationship_generation_record
+        SET gmt_deleted = #{gmtDeleted},
+            gmt_modified = #{gmtDeleted},
+            is_deleted = 1
+        WHERE batch_no = #{batchNo}
+    </update>
+    
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM graphscheme_relationship_generation_record
+        WHERE id = #{id}
+    </select>
+    
+    <select id="selectByBatchNo" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM graphscheme_relationship_generation_record
+        WHERE batch_no = #{batchNo}
+          AND is_deleted = 0
+        ORDER BY id
+    </select>
+    
+    <select id="selectByStartClass" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM graphscheme_relationship_generation_record
+        WHERE start_class = #{startClass}
+          AND is_deleted = 0
+        ORDER BY gmt_created DESC
+    </select>
+    
+    <select id="selectByEndClass" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM graphscheme_relationship_generation_record
+        WHERE end_class = #{endClass}
+          AND is_deleted = 0
+        ORDER BY gmt_created DESC
+    </select>
+    
+    <select id="selectByReviewStatus" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM graphscheme_relationship_generation_record
+        WHERE review_status = #{reviewStatus}
+          AND is_deleted = 0
+        ORDER BY gmt_created DESC
+    </select>
+    
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM graphscheme_relationship_generation_record
+        WHERE is_deleted = 0
+        <if test="startClass != null and startClass != ''">
+            AND start_class = #{startClass}
+        </if>
+        <if test="endClass != null and endClass != ''">
+            AND end_class = #{endClass}
+        </if>
+        <if test="reviewStatus != null">
+            AND review_status = #{reviewStatus}
+        </if>
+        ORDER BY gmt_created DESC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+    
+    <select id="count" resultType="int">
+        SELECT COUNT(1)
+        FROM graphscheme_relationship_generation_record
+        WHERE is_deleted = 0
+        <if test="startClass != null and startClass != ''">
+            AND start_class = #{startClass}
+        </if>
+        <if test="endClass != null and endClass != ''">
+            AND end_class = #{endClass}
+        </if>
+        <if test="reviewStatus != null">
+            AND review_status = #{reviewStatus}
+        </if>
+    </select>
+    
+    <update id="batchUpdateReviewStatus">
+        UPDATE graphscheme_relationship_generation_record
+        SET review_status = #{reviewStatus},
+            reviewer = #{reviewer},
+            review_comment = #{reviewComment},
+            review_time = #{reviewTime},
+            gmt_modified = #{gmtModified}
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+    
+    <update id="batchUpdateImportStatus">
+        UPDATE graphscheme_relationship_generation_record
+        SET imported = #{imported},
+            import_time = #{importTime},
+            gmt_modified = #{gmtModified}
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+    
+    <select id="selectAllBatchNos" resultType="string">
+        SELECT DISTINCT batch_no
+        FROM graphscheme_relationship_generation_record
+        WHERE is_deleted = 0
+        ORDER BY batch_no DESC
+    </select>
+    
+    <select id="selectUnimportedByRelationship" resultMap="BaseResultMap">
+        <!-- 查询非审核通过状态的记录（待审核0和已拒绝2） -->
+        SELECT <include refid="Base_Column_List"/>
+        FROM graphscheme_relationship_generation_record
+        WHERE is_deleted = 0
+          AND start_class = #{startClass}
+          AND end_class = #{endClass}
+          AND relationship_type = #{relationshipType}
+          AND review_status = 0
+        ORDER BY gmt_created DESC
+    </select>
+    
+    <update id="deleteByRelationshipType">
+        UPDATE graphscheme_relationship_generation_record
+        SET gmt_deleted = #{gmtDeleted},
+            gmt_modified = #{gmtDeleted},
+            is_deleted = 1
+        WHERE is_deleted = 0
+          AND start_class = #{startClass}
+          AND end_class = #{endClass}
+          AND relationship_type = #{relationshipType}
+    </update>
+    
+    <select id="existsByRelationshipInstance" resultType="int">
+        SELECT COUNT(1)
+        FROM graphscheme_relationship_generation_record
+        WHERE is_deleted = 0
+          AND start_class = #{startClass}
+          AND end_class = #{endClass}
+          AND relationship_type = #{relationshipType}
+          AND start_instance = #{startInstance}
+          AND end_instance = #{endInstance}
+    </select>
+    
+</mapper>
+

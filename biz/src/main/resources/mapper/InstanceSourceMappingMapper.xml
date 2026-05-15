@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mufeng.agenthub.biz.dal.hmschemegraph.mapper.InstanceSourceMappingMapper">
+
+    <resultMap id="instanceSourceMappingResultMap" type="com.mufeng.agenthub.biz.dal.hmschemegraph.po.InstanceSourceMappingPO">
+        <id column="pk_id" property="pkId"/>
+        <result column="id" property="id"/>
+        <result column="instance_type" property="instanceType"/>
+        <result column="instance_id" property="instanceId"/>
+        <result column="source_id" property="sourceId"/>
+        <result column="evidence_summary" property="evidenceSummary"/>
+        <result column="evidence_content" property="evidenceContent"/>
+        <result column="search_type" property="searchType"/>
+        <result column="relevance_score" property="relevanceScore"/>
+        <result column="gmt_created" property="gmtCreated"/>
+        <result column="gmt_modified" property="gmtModified"/>
+        <result column="gmt_deleted" property="gmtDeleted"/>
+        <result column="is_deleted" property="isDeleted"/>
+    </resultMap>
+
+    <!-- 插入实例来源关联 -->
+    <insert id="insert" parameterType="com.mufeng.agenthub.biz.dal.hmschemegraph.po.InstanceSourceMappingPO">
+        INSERT INTO graphscheme_instance_source_mapping 
+        (id, instance_type, instance_id, source_id, evidence_summary, evidence_content, 
+         search_type, relevance_score, gmt_created, gmt_modified, gmt_deleted, is_deleted)
+        VALUES 
+        (#{id}, #{instanceType}, #{instanceId}, #{sourceId}, #{evidenceSummary}, #{evidenceContent},
+         #{searchType}, #{relevanceScore}, #{gmtCreated}, #{gmtModified}, #{gmtDeleted}, #{isDeleted})
+    </insert>
+
+    <!-- 根据ID更新 -->
+    <update id="updateById" parameterType="com.mufeng.agenthub.biz.dal.hmschemegraph.po.InstanceSourceMappingPO">
+        UPDATE graphscheme_instance_source_mapping SET
+            evidence_summary = #{evidenceSummary},
+            evidence_content = #{evidenceContent},
+            relevance_score = #{relevanceScore},
+            gmt_modified = #{gmtModified}
+        WHERE id = #{id} AND is_deleted = 0
+    </update>
+
+    <!-- 根据ID逻辑删除 -->
+    <update id="deleteById">
+        UPDATE graphscheme_instance_source_mapping SET
+            gmt_deleted = #{gmtDeleted},
+            is_deleted = #{isDeleted}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 根据ID查询 -->
+    <select id="selectById" resultMap="instanceSourceMappingResultMap">
+        SELECT * FROM graphscheme_instance_source_mapping 
+        WHERE id = #{id} AND is_deleted = 0
+    </select>
+
+    <!-- 根据实例类型和实例标识查询所有关联 -->
+    <select id="selectByInstance" resultMap="instanceSourceMappingResultMap">
+        SELECT * FROM graphscheme_instance_source_mapping 
+        WHERE instance_type = #{instanceType} 
+          AND instance_id = #{instanceId} 
+          AND is_deleted = 0 
+        ORDER BY relevance_score DESC, gmt_created DESC
+    </select>
+
+    <!-- 根据数据来源ID查询所有关联 -->
+    <select id="selectBySourceId" resultMap="instanceSourceMappingResultMap">
+        SELECT * FROM graphscheme_instance_source_mapping 
+        WHERE source_id = #{sourceId} 
+          AND is_deleted = 0 
+        ORDER BY gmt_created DESC
+    </select>
+
+    <!-- 检查实例与来源的关联是否存在 -->
+    <select id="selectByInstanceAndSource" resultMap="instanceSourceMappingResultMap">
+        SELECT * FROM graphscheme_instance_source_mapping 
+        WHERE instance_type = #{instanceType} 
+          AND instance_id = #{instanceId}
+          AND source_id = #{sourceId}
+          AND is_deleted = 0
+        LIMIT 1
+    </select>
+
+    <!-- 批量删除某实例的所有关联 -->
+    <update id="deleteByInstance">
+        UPDATE graphscheme_instance_source_mapping SET
+            gmt_deleted = #{gmtDeleted},
+            is_deleted = #{isDeleted}
+        WHERE instance_type = #{instanceType} 
+          AND instance_id = #{instanceId}
+          AND is_deleted = 0
+    </update>
+
+</mapper>
+

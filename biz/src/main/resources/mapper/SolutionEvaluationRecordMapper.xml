@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mufeng.agenthub.biz.dal.hmschemegraph.mapper.SolutionEvaluationRecordMapper">
+    
+    <resultMap id="BaseResultMap" type="com.mufeng.agenthub.biz.dal.hmschemegraph.po.SolutionEvaluationRecordPO">
+        <id column="pk_id" property="pkId"/>
+        <result column="id" property="id"/>
+        <result column="generation_record_id" property="generationRecordId"/>
+        <result column="evaluation_prompt" property="evaluationPrompt"/>
+        <result column="placeholder_vars" property="placeholderVars"/>
+        <result column="evaluation_result" property="evaluationResult"/>
+        <result column="score" property="score"/>
+        <result column="model_name" property="modelName"/>
+        <result column="evaluation_time" property="evaluationTime"/>
+        <result column="status" property="status"/>
+        <result column="error_message" property="errorMessage"/>
+        <result column="batch_identifier" property="batchIdentifier"/>
+        <result column="gmt_created" property="gmtCreated"/>
+        <result column="gmt_modified" property="gmtModified"/>
+        <result column="gmt_deleted" property="gmtDeleted"/>
+        <result column="is_deleted" property="isDeleted"/>
+    </resultMap>
+    
+    <sql id="Base_Column_List">
+        pk_id, id, generation_record_id, evaluation_prompt, placeholder_vars, evaluation_result, score,
+        model_name, evaluation_time, status, error_message, batch_identifier,
+        gmt_created, gmt_modified, gmt_deleted, is_deleted
+    </sql>
+    
+    <insert id="insert" parameterType="com.mufeng.agenthub.biz.dal.hmschemegraph.po.SolutionEvaluationRecordPO"
+            useGeneratedKeys="true" keyProperty="pkId">
+        INSERT INTO graphscheme_solution_evaluation_record (
+            id, generation_record_id, evaluation_prompt, placeholder_vars, evaluation_result, score,
+            model_name, evaluation_time, status, error_message,
+            gmt_created, gmt_modified, is_deleted, batch_identifier
+        ) VALUES (
+            #{id}, #{generationRecordId}, #{evaluationPrompt}, #{placeholderVars}, #{evaluationResult}, #{score},
+            #{modelName}, #{evaluationTime}, #{status}, #{errorMessage},
+            #{gmtCreated}, #{gmtModified}, 0, #{batchIdentifier}
+        )
+    </insert>
+    
+    <update id="updateById" parameterType="com.mufeng.agenthub.biz.dal.hmschemegraph.po.SolutionEvaluationRecordPO">
+        UPDATE graphscheme_solution_evaluation_record
+        <set>
+            <if test="generationRecordId != null">generation_record_id = #{generationRecordId},</if>
+            <if test="evaluationPrompt != null">evaluation_prompt = #{evaluationPrompt},</if>
+            <if test="placeholderVars != null">placeholder_vars = #{placeholderVars},</if>
+            <if test="evaluationResult != null">evaluation_result = #{evaluationResult},</if>
+            <if test="score != null">score = #{score},</if>
+            <if test="modelName != null">model_name = #{modelName},</if>
+            <if test="evaluationTime != null">evaluation_time = #{evaluationTime},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="errorMessage != null">error_message = #{errorMessage},</if>
+            <if test="gmtModified != null">gmt_modified = #{gmtModified},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+    
+    <update id="deleteById">
+        UPDATE graphscheme_solution_evaluation_record
+        SET gmt_deleted = #{gmtDeleted},
+            gmt_modified = #{gmtDeleted},
+            is_deleted = 1
+        WHERE id = #{id}
+    </update>
+    
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM graphscheme_solution_evaluation_record
+        WHERE id = #{id}
+          AND is_deleted = 0
+    </select>
+    
+    <select id="selectByGenerationRecordId" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM graphscheme_solution_evaluation_record
+        WHERE generation_record_id = #{generationRecordId}
+          AND is_deleted = 0
+        ORDER BY gmt_created DESC
+    </select>
+    
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM graphscheme_solution_evaluation_record
+        WHERE is_deleted = 0
+        <if test="generationRecordId != null">
+            AND generation_record_id = #{generationRecordId}
+        </if>
+        <if test="status != null">
+            AND status = #{status}
+        </if>
+        ORDER BY gmt_created DESC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+    
+    <select id="count" resultType="int">
+        SELECT COUNT(*)
+        FROM graphscheme_solution_evaluation_record
+        WHERE is_deleted = 0
+        <if test="generationRecordId != null">
+            AND generation_record_id = #{generationRecordId}
+        </if>
+        <if test="status != null">
+            AND status = #{status}
+        </if>
+    </select>
+</mapper>
+
