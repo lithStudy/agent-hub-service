@@ -17,7 +17,7 @@ import java.util.regex.Pattern;
  * MySQL脚本导入服务
  * 用于执行SQL INSERT语句进行数据初始化
  *
- * @author System
+ * @author lith
  * @since 2025-01-21
  */
 @Slf4j

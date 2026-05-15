@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 /**
  * 查询生成记录参数
  *
- * @author System
+ * @author lith
  * @since 2025-10-08
  */
 @Data

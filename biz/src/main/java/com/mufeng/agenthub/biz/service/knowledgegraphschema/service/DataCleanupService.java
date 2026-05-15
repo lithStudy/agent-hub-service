@@ -14,7 +14,7 @@ import java.util.Map;
  * 数据清理服务
  * 负责清理图谱中的节点、关系、向量数据等
  * 
- * @author System
+ * @author lith
  * @since 2025-10-20
  */
 @Slf4j

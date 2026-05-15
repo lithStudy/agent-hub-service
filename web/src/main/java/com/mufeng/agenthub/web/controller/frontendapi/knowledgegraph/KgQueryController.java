@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 /**
  * 知识链路查询控制器
  *
- * @author System
+ * @author lith
  * @since 2025-09-29
  */
 @Slf4j

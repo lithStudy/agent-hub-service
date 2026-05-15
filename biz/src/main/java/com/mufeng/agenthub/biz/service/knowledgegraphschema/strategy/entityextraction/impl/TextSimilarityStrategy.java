@@ -20,7 +20,7 @@ import java.util.stream.Collectors;
  * 文本相似度匹配策略
  * 处理scope=false的实体，使用文本相似度进行匹配
  * 
- * @author System
+ * @author lith
  * @since 2025-10-14
  */
 @Slf4j

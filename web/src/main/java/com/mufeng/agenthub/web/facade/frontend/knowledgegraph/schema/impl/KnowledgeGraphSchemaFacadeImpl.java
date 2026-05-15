@@ -35,7 +35,7 @@ import java.util.stream.Collectors;
 /**
  * 知识图谱增强Facade实现 - 使用普通服务而非Graph流程
  *
- * @author System
+ * @author lith
  * @since 2025-09-28
  */
 @Slf4j

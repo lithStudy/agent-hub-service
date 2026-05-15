@@ -23,7 +23,7 @@ import java.util.Map;
  * 知识溯源服务
  * 提供从文件或网络搜索知识依据，并建立实例与来源的关联
  *
- * @author System
+ * @author lith
  * @since 2025-11-28
  */
 @Slf4j

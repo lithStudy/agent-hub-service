@@ -3,7 +3,7 @@
     <!-- 头部工具栏 -->
     <div class="header-toolbar">
       <div class="toolbar-left">
-        <h2>💡 方案生成与评估</h2>
+        <h2>💡 业务生成与评估</h2>
         <span class="auto-save-badge">💾 自动暂存</span>
       </div>
       <div class="toolbar-right">
@@ -23,7 +23,7 @@
       <div class="left-panel">
         <!-- 方案生成模块 -->
         <div class="generation-section">
-          <h3 class="section-title">📝 方案生成 (使用 qwen3-32b 模型)</h3>
+          <h3 class="section-title">📝 业务生成 (使用 qwen3-32b 模型)</h3>
           
           <div class="form-group">
             <label class="form-label">生成提示词</label>
@@ -121,7 +121,7 @@
 
         <!-- 方案评估配置 -->
         <div class="evaluation-section">
-          <h3 class="section-title">🎯 方案评估配置 (使用 qwen-max 模型)</h3>
+          <h3 class="section-title">🎯 业务评估配置 (使用 qwen-max 模型)</h3>
           
           <div class="form-group">
             <label class="form-label">评估提示词</label>

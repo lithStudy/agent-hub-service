@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 /**
  * 图谱布局Mapper
  *
- * @author System
+ * @author lith
  * @since 2025-11-26
  */
 @Mapper

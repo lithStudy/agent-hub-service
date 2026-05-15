@@ -16,7 +16,7 @@ import java.util.List;
 /**
  * 命名空间迁移助手 - 负责将Neo4j中的旧标签迁移到新的命名空间格式
  *
- * @author System
+ * @author lith
  * @since 2025-10-20
  */
 @Slf4j

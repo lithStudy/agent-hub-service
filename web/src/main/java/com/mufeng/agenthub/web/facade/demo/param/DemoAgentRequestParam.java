@@ -6,7 +6,7 @@ import lombok.Data;
 /**
  * agent查询参数类
  *
- * @author Jing
+ * @author lith
  * @since 2025/9/16 17:16
  */
 @Data

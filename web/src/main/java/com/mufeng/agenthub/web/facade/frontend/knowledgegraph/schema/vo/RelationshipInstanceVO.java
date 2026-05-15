@@ -8,7 +8,7 @@ import java.util.Map;
 /**
  * 关系实例对VO - 优化版本，只包含必要字段以提升性能
  *
- * @author System
+ * @author lith
  * @since 2025-10-01
  */
 @Data

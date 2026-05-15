@@ -7,7 +7,7 @@ import java.util.Map;
 /**
  * 类信息VO
  *
- * @author System
+ * @author lith
  * @since 2025-09-27
  */
 @Data

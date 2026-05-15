@@ -16,7 +16,7 @@ import java.util.Map;
  * JSON直接提取策略
  * 用户通过queryText直接提供JSON结构的类和实体，此策略将其转换为extractedEntities结构
  * 
- * @author System
+ * @author lith
  * @since 2025-10-14
  */
 @Slf4j

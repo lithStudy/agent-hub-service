@@ -5,7 +5,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 /**
  * 向量数据库配置属性
  *
- * @author System
+ * @author lith
  * @since 2025-09-28
  */
 @ConfigurationProperties(prefix = "agenthub.vectordb")

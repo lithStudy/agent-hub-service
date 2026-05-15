@@ -11,7 +11,7 @@
 ///**
 // * ImprovedGraphFacade
 // *
-// * @author Jing
+// * @author lith
 // * @since 2025-09-23
 // */
 //public interface DemoImprovedGraphFacade {

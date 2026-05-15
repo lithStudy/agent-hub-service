@@ -11,7 +11,7 @@ import java.util.Map;
 /**
  * 生成记录VO（实例或关系）
  *
- * @author System
+ * @author lith
  * @since 2025-10-08
  */
 @Data

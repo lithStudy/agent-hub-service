@@ -17,7 +17,7 @@ import java.util.List;
 /**
  * 方案生成和评估Controller
  *
- * @author System
+ * @author lith
  * @since 2025-10-13
  */
 @Slf4j

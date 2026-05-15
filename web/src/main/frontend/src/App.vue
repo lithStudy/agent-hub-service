@@ -35,7 +35,7 @@
             :class="{ active: currentView === 'solution' }"
             class="nav-btn"
           >
-            💡 方案生成
+            💡 业务验证
           </button>
           <button 
             @click="currentView = 'cypher'" 
@@ -44,12 +44,12 @@
           >
             🔧 Neo4j查询
           </button>
-          <button 
-            @click="openAgentAssistant"
-            class="nav-btn"
-          >
-            🤖 智能助手
-          </button>
+<!--          <button -->
+<!--            @click="openAgentAssistant"-->
+<!--            class="nav-btn"-->
+<!--          >-->
+<!--            🤖 智能助手-->
+<!--          </button>-->
           <button 
             @click="showNamespaceManager = true"
             class="nav-btn"

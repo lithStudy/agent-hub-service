@@ -9,7 +9,7 @@ import java.util.Map;
  * 
  * 这是一个通用抽象层，不依赖于特定数据库的概念（如Neo4j的节点）
  *
- * @author System
+ * @author lith
  * @since 2025-09-28
  */
 public interface VectorDbOps {

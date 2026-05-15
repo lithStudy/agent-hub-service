@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * 获取图谱布局参数
  *
- * @author System
+ * @author lith
  * @since 2025-11-26
  */
 @Data

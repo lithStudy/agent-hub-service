@@ -22,7 +22,7 @@ import java.util.stream.Collectors;
 /**
  * 生成记录存储服务 - 负责将生成的实例和关系保存到数据库
  *
- * @author System
+ * @author lith
  * @since 2025-10-08
  */
 @Slf4j

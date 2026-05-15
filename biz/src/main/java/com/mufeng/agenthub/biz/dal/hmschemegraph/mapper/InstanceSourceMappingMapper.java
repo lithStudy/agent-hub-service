@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * 实例来源关联Mapper（知识溯源）
  *
- * @author System
+ * @author lith
  * @since 2025-11-28
  */
 @Mapper

@@ -11,7 +11,7 @@ import java.util.Map;
 /**
  * 图谱布局VO
  *
- * @author System
+ * @author lith
  * @since 2025-11-26
  */
 @Data

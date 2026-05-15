@@ -15,7 +15,7 @@ import jakarta.annotation.PreDestroy;
 /**
  * 向量数据库配置
  *
- * @author System
+ * @author lith
  * @since 2025-09-28
  */
 @Slf4j

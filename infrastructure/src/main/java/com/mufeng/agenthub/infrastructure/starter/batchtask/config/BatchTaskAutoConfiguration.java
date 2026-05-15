@@ -17,7 +17,7 @@ import java.util.concurrent.TimeUnit;
 /**
  * 批量任务自动配置
  *
- * @author System
+ * @author lith
  * @since 2025-01-27
  */
 @Slf4j

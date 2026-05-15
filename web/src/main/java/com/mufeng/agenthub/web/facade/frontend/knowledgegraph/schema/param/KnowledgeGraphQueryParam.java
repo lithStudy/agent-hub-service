@@ -14,7 +14,7 @@ import java.util.List;
 /**
  * 知识图谱智能查询参数
  *
- * @author System
+ * @author lith
  * @since 2025-10-10
  */
 @Data

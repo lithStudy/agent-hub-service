@@ -6,7 +6,7 @@ import com.mufeng.agenthub.web.facade.internal.knowledgegraph.param.KnowledgeGra
 /**
  * 知识链路查询门面接口
  *
- * @author System
+ * @author lith
  * @since 2025-09-29
  */
 public interface KnowledgeGraphQueryInternalFacade {

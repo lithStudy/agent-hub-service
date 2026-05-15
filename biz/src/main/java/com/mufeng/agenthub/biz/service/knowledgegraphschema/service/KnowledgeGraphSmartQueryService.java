@@ -22,7 +22,7 @@ import static com.mufeng.agenthub.biz.service.knowledgegraphschema.strategy.enti
  * 知识图谱智能查询服务
  * 专门用于处理自然语言查询，提取实体并查询图谱路径，生成适合RAG的结果
  *
- * @author System
+ * @author lith
  * @since 2025-10-10
  */
 @Slf4j

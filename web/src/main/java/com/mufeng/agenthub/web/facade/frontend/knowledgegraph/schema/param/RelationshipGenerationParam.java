@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * 关系生成参数
  *
- * @author System
+ * @author lith
  * @since 2025-09-27
  */
 @Data

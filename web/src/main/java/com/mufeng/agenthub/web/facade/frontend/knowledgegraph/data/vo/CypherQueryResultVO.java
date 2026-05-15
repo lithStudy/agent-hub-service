@@ -11,7 +11,7 @@ import java.util.Map;
 /**
  * Cypher查询结果VO
  *
- * @author System
+ * @author lith
  * @since 2025-01-XX
  */
 @Data

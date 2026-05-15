@@ -12,7 +12,7 @@ import java.util.stream.Collectors;
  * 基于Neo4j 5.x的向量索引功能
  * 将通用向量操作映射到Neo4j的节点和向量索引
  *
- * @author System
+ * @author lith
  * @since 2025-09-28
  */
 @Slf4j

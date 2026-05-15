@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * 批量知识溯源参数
  *
- * @author System
+ * @author lith
  * @since 2025-12-01
  */
 @Data

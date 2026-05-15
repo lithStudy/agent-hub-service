@@ -3,7 +3,7 @@ package com.mufeng.agenthub.biz.service.knowledgegraphschema.config;
 /**
  * Schema常量定义
  * 
- * @author System
+ * @author lith
  * @since 2025-09-28
  */
 public class SchemaConstants {

@@ -11,7 +11,7 @@ import java.util.Map;
  * 实体提取上下文
  * 在策略间传递数据的扁平化容器
  * 
- * @author System
+ * @author lith
  * @since 2025-10-14
  */
 @Data

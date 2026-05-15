@@ -23,7 +23,7 @@ import java.util.Map;
  * LLM粗提取策略
  * 使用LLM从查询文本中粗略提取实体及其类型
  * 
- * @author System
+ * @author lith
  * @since 2025-10-14
  */
 @Slf4j

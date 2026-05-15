@@ -8,7 +8,7 @@ import jakarta.validation.constraints.Size;
 /**
  * 知识链路查询参数
  *
- * @author System
+ * @author lith
  * @since 2025-09-29
  */
 @Data

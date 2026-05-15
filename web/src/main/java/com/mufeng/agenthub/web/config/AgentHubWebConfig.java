@@ -14,7 +14,7 @@ import java.util.concurrent.ThreadPoolExecutor;
  * 前端SPA路由配置
  * 处理前端应用的路由转发
  *
- * @author System
+ * @author lith
  * @since 2025-10-21
  */
 @Configuration

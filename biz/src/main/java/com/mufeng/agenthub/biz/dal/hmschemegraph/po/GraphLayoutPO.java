@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 /**
  * 图谱布局PO - 存储图谱节点位置信息
  *
- * @author System
+ * @author lith
  * @since 2025-11-26
  */
 @Data

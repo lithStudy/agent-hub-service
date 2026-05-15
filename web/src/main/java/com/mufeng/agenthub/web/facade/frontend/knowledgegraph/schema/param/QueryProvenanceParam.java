@@ -6,7 +6,7 @@ import lombok.Data;
 /**
  * 查询知识溯源记录参数
  *
- * @author System
+ * @author lith
  * @since 2025-11-28
  */
 @Data

@@ -8,7 +8,7 @@ import java.util.Map;
 /**
  * 批量审核建议VO
  *
- * @author System
+ * @author lith
  * @since 2025-11-24
  */
 @Data

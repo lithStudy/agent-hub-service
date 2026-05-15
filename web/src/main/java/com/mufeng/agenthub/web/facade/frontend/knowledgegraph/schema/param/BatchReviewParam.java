@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * 批量审核参数
  *
- * @author System
+ * @author lith
  * @since 2025-10-08
  */
 @Data

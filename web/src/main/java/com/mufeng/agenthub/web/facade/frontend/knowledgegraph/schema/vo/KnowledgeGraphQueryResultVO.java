@@ -11,7 +11,7 @@ import java.util.List;
  * 知识图谱智能查询结果VO
  * 设计目标：简单清晰，适合作为大模型RAG提示词的一部分
  *
- * @author System
+ * @author lith
  * @since 2025-10-10
  */
 @Data

@@ -18,7 +18,7 @@ import java.util.List;
 /**
  * 命名空间服务 - 提供命名空间的CRUD和验证逻辑
  *
- * @author System
+ * @author lith
  * @since 2025-10-20
  */
 @Slf4j

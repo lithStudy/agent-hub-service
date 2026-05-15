@@ -6,7 +6,7 @@ import java.util.Map;
  * 向量搜索结果
  * 通用的向量搜索结果表示
  *
- * @author System
+ * @author lith
  * @since 2025-09-28
  */
 public class VectorSearchResult {

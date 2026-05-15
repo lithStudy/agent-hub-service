@@ -6,7 +6,7 @@ import lombok.Data;
 /**
  * 命名空间迁移摘要
  *
- * @author System
+ * @author lith
  * @since 2025-10-20
  */
 @Data

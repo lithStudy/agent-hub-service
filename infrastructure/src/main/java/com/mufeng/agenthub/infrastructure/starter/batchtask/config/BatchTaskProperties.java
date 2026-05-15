@@ -5,7 +5,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 /**
  * 批量任务配置属性
  *
- * @author System
+ * @author lith
  * @since 2025-01-27
  */
 @ConfigurationProperties(prefix = "agenthub.batchtask")

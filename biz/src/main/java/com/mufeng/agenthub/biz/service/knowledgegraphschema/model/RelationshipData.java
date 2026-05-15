@@ -7,7 +7,7 @@ import java.util.Map;
 /**
  * 关系数据模型
  *
- * @author System
+ * @author lith
  * @since 2025-09-27
  */
 @Data

@@ -17,7 +17,7 @@ import java.util.List;
 /**
  * 生成记录DAO - 封装实例和关系生成记录的数据库操作
  *
- * @author System
+ * @author lith
  * @since 2025-10-08
  */
 @Slf4j

@@ -7,7 +7,7 @@ import java.util.List;
 /**
  * MySQL脚本导入结果VO
  *
- * @author System
+ * @author lith
  * @since 2025-01-21
  */
 @Data

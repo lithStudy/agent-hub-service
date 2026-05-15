@@ -7,7 +7,7 @@ import java.util.Map;
  * 向量数据模型
  * 通用的向量数据表示，不依赖特定数据库概念
  *
- * @author System
+ * @author lith
  * @since 2025-09-28
  */
 public class VectorData {

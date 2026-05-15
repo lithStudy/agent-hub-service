@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 /**
  * 知识溯源记录VO
  *
- * @author System
+ * @author lith
  * @since 2025-11-28
  */
 @Data

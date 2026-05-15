@@ -1,154 +1,111 @@
-# Agent Hub Service
+﻿# Agent Hub Service — 领域知识图谱构建与 RAG 平台
 
-## 项目简介
+面向**慢病健康管理方案**场景的端到端知识图谱（Knowledge Graph）工程：从蓝图与本体设计，到大模型辅助填充、多策略检索、方案生成与评估迭代。本仓库是系列文章《知识图谱构建》的**可运行实现**，用于在 GitHub 上展示完整思路与实践路径。
 
-Agent Hub Service 是一个基于 Spring AI Alibaba 构建的智能体应用服务平台，专注于医疗健康领域的智能对话和诊断辅助功能。该服务通过图形化工作流（Graph）架构，提供了灵活的智能体编排能力，支持多种疾病类型的智能问答和诊疗建议。
+> 详细方法论与操作说明见 **[本体设计理论](docs/ontology-design-theory.md)** 与 **[使用指南](docs/usage-guide.md)**。
 
-## 核心特性
+---
 
-- **🤖 智能体编排**: 基于 Spring AI Alibaba Graph 的工作流引擎
-- **🏥 医疗专业**: 专注于糖尿病、高血压等慢性病管理
-- **🔄 流式输出**: 支持实时流式响应，提升用户体验
-- **🔧 模块化设计**: 清晰的多模块架构，易于扩展和维护
-- **📝 自定义节点**: 支持自定义业务节点和边的扩展
+## 为什么做这个项目
+
+慢病管理方案涉及医学、营养、社会文化等多维知识，小模型难以稳定给出个性化、可执行且安全的建议。我们通过：
+
+1. **查询驱动**的本体（Ontology）设计 — 只收录能回答「关键问题清单」的知识  
+2. **模型生成 + 人工/AI 审核 + 知识溯源** 的数据填充流水线  
+3. **多策略实体匹配 + 图路径检索** 为 RAG 提供精炼上下文  
+4. **方案生成与 LLM-as-Judge 评估** 形成闭环迭代  
+
+将「静态图谱」做成可自我完善的「活」知识系统。
+
+---
+
+## 核心能力一览
+
+| 模块 | 说明 |
+|------|------|
+| 图谱编辑器 | 可视化维护类（Class）、关系（Relationship）、Meta/Prop 定义与布局 |
+| 实例/关系生成 | 按本体分批调用大模型生成，支持去重、中间文件审核后入库 |
+| 知识溯源 | 联网/文件检索依据，支撑审核与可信度管理 |
+| 智能查询 | 自然语言 → 实体提取（多策略）→ 多跳路径 → 图/列表可视化 |
+| 业务验证 | 基于图谱上下文生成健康管理方案，并支持自动评估 |
+| 命名空间 | 多业务域图谱隔离与迁移 |
+
+界面预览见 [docs/img](docs/img/)（图谱节点、实例关系、智能查询、审核与溯源等）。
+
+---
 
 ## 技术栈
 
-- **框架**: Spring Boot 3.4.5
-- **AI引擎**: Spring AI Alibaba 1.0.0.3
-- **构建工具**: Maven
-- **Java版本**: Java 17+
-infrastructure
-## 项目结构
+- **后端**：Java 17、Spring Boot 3.4、Spring AI（DashScope 通义）
+- **图库**：Neo4j（实例存储 + 向量索引 Vector Index）
+- **Schema 元数据**：SQLite / MySQL（类与关系定义）
+- **前端**：Vue 3 + Vite + Cytoscape.js
 
-```
-agent-hub-service/
-├── agent/          # 智能体核心模块
-│   ├── graph/      # 图形化工作流实现
-│   ├── node/       # 自定义节点实现
-│   └── tools/      # 工具类和提示词管理
-├── biz/            # 业务逻辑模块
-├── infrastructure/ # 基础设施模块
-├── tool/           # 工具模块
-├── web/            # Web接口模块
-│   └── controller/ # REST API控制器
-└── pom.xml         # 主项目配置
-```
+---
 
 ## 快速开始
 
 ### 环境要求
 
-- Java 17 或更高版本
-- Maven 3.6+
-- Spring Boot 3.x
+- JDK 17+、Maven 3.6+
+- Neo4j 5.x（启用向量索引能力）
+- 环境变量：`LLM_API_KEY`（大模型）、`KNOWLEDGE_PASSWORD`（Neo4j 密码）
 
-### 启动应用
+### 配置与启动
 
-1. 克隆项目到本地
 ```bash
-git clone <repository-url>
-cd agent-hub-service
-```
+# 克隆后进入项目根目录
+mvn clean package -DskipTests
 
-2. 编译项目
-```bash
-mvn clean compile
-```
-
-3. 启动应用
-```bash
+# 配置 web/src/main/resources/application-dev.properties 中的 Neo4j 地址
+# 设置环境变量后启动
 mvn spring-boot:run -pl web
 ```
 
-4. 应用将在 `http://localhost:8090` 启动
+默认访问：`http://localhost:9966/agent-hub/`（端口与 context-path 以 `application.properties` 为准）。
 
-## API 接口
+首次进入需在界面中**创建或选择命名空间**；内置示例 Schema 位于 `agent/src/main/resources/graphschema/`（如 `hmschemeschema_class.json`）。
 
-### 流式查询接口
-```
-POST /demo/query4Stream
-```
-支持实时流式输出的智能对话接口
+### 前端开发（可选）
 
-### 同步查询接口
-```
-POST /demo/query4Default
-```
-传统的同步响应接口
-
-### 请求格式
-```json
-{
-  "userQuery": "我血压有点高，该怎么办？"
-}
+```bash
+cd web/src/main/frontend
+npm install
+npm run dev
 ```
 
-## 智能体工作流
+生产构建：`npm run build`，产物由 Maven 打入 `web/src/main/resources/static/`。
 
-### 支持的疾病类型
-- 糖尿病 (Diabetes)
-- 高血压 (Hypertension)
+---
 
-### 工作流类型
-- **流式工作流**: 实时输出处理结果
-- **同步工作流**: 批量处理后返回结果
+## 项目结构
 
-### 自定义节点规范
-
-1. **命名规范**: 自定义节点必须以 `Ctm` 开头
-2. **接口实现**: 节点实现 `NodeAction`，边实现 `EdgeAction`
-3. **建造者模式**: 通过建造者模式传递参数
-4. **静态常量**: 使用静态常量定义节点ID
-
-## 内置节点说明
-
-| 节点类型 | 使用场景 | 说明 |
-|---------|---------|------|
-| QuestionClassifierNode | 意图识别 | 通过大模型进行用户意图分析 |
-| LlmNode | 大模型调用 | 直接调用大语言模型 |
-| ToolNode | 工具调用 | 调用外部工具和API |
-| HttpNode | HTTP请求 | 发起HTTP请求调用 |
-| HumanNode | 人工干预 | 需要人工审核的场景 |
-| TemplateTransformNode | 模板转换 | 替换模板中的占位符 |
-| AssignerNode | 状态管理 | 动态设置全局状态 |
-| AnswerNode | 格式化回答 | 格式化最终回答内容 |
-
-## 开发指南
-
-### 添加新疾病支持
-
-1. 在 `resources/prompt/` 目录下添加对应的系统提示词和用户提示词
-2. 创建相应的自定义节点（如需要）
-3. 在工厂类中注册新的疾病类型
-
-### 扩展自定义节点
-
-参考 `agent/src/main/java/com/mufeng/agenthub/agent/graph/node/demo/` 目录下的示例实现。
-
-## 配置说明
-
-主要配置文件位于 `web/src/main/resources/application.yml`：
-
-```yaml
-server:
-  port: 8090
-  name: agent-hub-service
+```
+agent-hub-service/
+├── agent/           # Prompt 模板、默认图谱 Schema JSON
+├── biz/             # 本体/实例/查询/溯源/方案评估等业务逻辑
+├── infrastructure/  # Neo4j、向量库等基础设施适配
+├── web/             # API、Vue 前端、Spring Boot 启动入口
+├── tool/            # 工具模块（预留）
+└── docs/            # 设计理论、使用指南、界面截图
+    ├── ontology-design-theory.md
+    ├── usage-guide.md
+    └── img/
 ```
 
-## 版本信息
+---
 
-- **当前版本**: 1.0.0-SNAPSHOT
-- **Spring Boot**: 3.4.5
-- **Spring AI Alibaba**: 1.0.0.3
+## 文档导航
 
-## 贡献指南
+| 文档 | 内容 |
+|------|------|
+| [docs/ontology-design-theory.md](docs/ontology-design-theory.md) | 蓝图→本体方法论、慢病场景实践、与 GraphRAG/LightRAG 等对比、设计原则 |
+| [docs/usage-guide.md](docs/usage-guide.md) | 命名空间、编辑器、生成/审核/溯源、智能查询、方案验证、配置与 API 索引 |
 
-1. Fork 项目
-2. 创建功能分支
-3. 提交代码变更
-4. 发起 Pull Request
+系列文章（Obsidian 原文）覆盖理论到评估全生命周期，与本仓库互为补充。
+
+---
 
 ## 许可证
 
-本项目采用企业内部许可证，仅供微医内部使用。
+企业内部使用；开源发布时请按实际许可证替换本段说明。

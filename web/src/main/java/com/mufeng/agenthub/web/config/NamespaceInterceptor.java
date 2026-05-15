@@ -11,7 +11,7 @@ import org.springframework.web.servlet.HandlerInterceptor;
 /**
  * 命名空间拦截器 - 从请求中提取namespace并设置到NamespaceContext
  *
- * @author System
+ * @author lith
  * @since 2025-10-20
  */
 @Slf4j

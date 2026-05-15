@@ -16,7 +16,7 @@ import java.util.stream.Collectors;
  * 实体提取Pipeline执行器
  * 负责策略的注册、排序和串联执行
  * 
- * @author System
+ * @author lith
  * @since 2025-10-14
  */
 @Slf4j

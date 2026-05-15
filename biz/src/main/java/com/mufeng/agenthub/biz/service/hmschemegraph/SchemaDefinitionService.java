@@ -26,7 +26,7 @@ import java.util.stream.Collectors;
 /**
  * Schema定义DAO - 封装Schema相关的数据库操作
  *
- * @author System
+ * @author lith
  * @since 2025-10-04
  */
 @Slf4j

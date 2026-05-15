@@ -9,7 +9,7 @@ import java.math.BigDecimal;
 /**
  * 知识溯源配置
  *
- * @author System
+ * @author lith
  * @since 2025-11-28
  */
 @Data

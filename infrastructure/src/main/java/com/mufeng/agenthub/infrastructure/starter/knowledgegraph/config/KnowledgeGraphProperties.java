@@ -5,7 +5,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 /**
  * 知识图谱配置属性
  *
- * @author System
+ * @author lith
  * @since 2025-09-28
  */
 @ConfigurationProperties(prefix = "agenthub.knowledgegraph")

@@ -10,7 +10,7 @@ import java.util.Map;
 /**
  * 批量生成和评估参数
  *
- * @author System
+ * @author lith
  * @since 2025-10-13
  */
 @Data

@@ -23,7 +23,7 @@ import java.util.stream.Collectors;
 /**
  * 方案生成和评估Facade实现
  *
- * @author System
+ * @author lith
  * @since 2025-10-13
  */
 @Slf4j

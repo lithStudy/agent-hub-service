@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 /**
  * 相似节点VO
  *
- * @author System
+ * @author lith
  * @since 2025-10-10
  */
 @Data

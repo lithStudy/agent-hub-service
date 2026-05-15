@@ -4,7 +4,7 @@ package com.mufeng.agenthub.biz.service.knowledgegraphschema.strategy.entityextr
  * 实体提取策略接口
  * 所有实体提取策略实现此接口，通过责任链模式串联执行
  * 
- * @author System
+ * @author lith
  * @since 2025-10-14
  */
 public interface EntityExtractionStrategy {

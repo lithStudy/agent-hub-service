@@ -18,7 +18,7 @@ import java.util.stream.Collectors;
  * 向量搜索服务
  * 负责所有向量相似度查询相关的操作
  * 
- * @author System
+ * @author lith
  * @since 2025-10-20
  */
 @Slf4j

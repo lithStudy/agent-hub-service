@@ -6,7 +6,7 @@ import lombok.Data;
 /**
  * 校验删除节点参数
  *
- * @author System
+ * @author lith
  * @since 2025-10-05
  */
 @Data

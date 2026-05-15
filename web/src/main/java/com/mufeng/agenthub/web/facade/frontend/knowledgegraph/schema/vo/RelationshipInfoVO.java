@@ -7,7 +7,7 @@ import java.util.List;
 /**
  * 关系信息VO
  *
- * @author System
+ * @author lith
  * @since 2025-09-27
  */
 @Data

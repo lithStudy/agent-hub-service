@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 /**
  * 命名空间PO
  *
- * @author System
+ * @author lith
  * @since 2025-10-20
  */
 @Data

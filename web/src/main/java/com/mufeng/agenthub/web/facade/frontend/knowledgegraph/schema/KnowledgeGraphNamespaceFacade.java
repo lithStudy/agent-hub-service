@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * 命名空间业务外观接口
  *
- * @author System
+ * @author lith
  * @since 2025-10-20
  */
 public interface KnowledgeGraphNamespaceFacade {

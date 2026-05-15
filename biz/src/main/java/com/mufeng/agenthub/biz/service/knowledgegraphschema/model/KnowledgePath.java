@@ -8,7 +8,7 @@ import java.util.Map;
 /**
  * 知识路径模型
  *
- * @author System
+ * @author lith
  * @since 2025-09-29
  */
 @Data

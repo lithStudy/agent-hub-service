@@ -9,7 +9,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 /**
  * 批量任务信息
  *
- * @author System
+ * @author lith
  * @since 2025-01-27
  */
 @Getter

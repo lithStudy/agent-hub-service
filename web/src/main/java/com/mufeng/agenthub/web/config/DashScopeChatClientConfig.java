@@ -27,7 +27,8 @@ public class DashScopeChatClientConfig {
     public ChatClient qWenMaxClient(ChatClient.Builder chatClientBuilder)
     {
         return chatClientBuilder.defaultOptions(
-                DashScopeChatOptions.builder().withModel("qwen3.5-flash").withTemperature(0.7d).build()).build();
+                DashScopeChatOptions.builder().withModel("deepseek-v4-pro")
+                        .withTemperature(0.7d).build()).build();
     }
 
     @Bean("deepseekThinkClient")

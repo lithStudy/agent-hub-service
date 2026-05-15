@@ -6,7 +6,7 @@ import lombok.Data;
 /**
  * 迁移embedding向量参数
  *
- * @author System
+ * @author lith
  * @since 2025-10-10
  */
 @Data

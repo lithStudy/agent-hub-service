@@ -5,7 +5,7 @@ import lombok.extern.slf4j.Slf4j;
 /**
  * 命名空间上下文 - 使用ThreadLocal存储当前请求的namespace
  * 
- * @author System
+ * @author lith
  * @since 2025-10-20
  */
 @Slf4j

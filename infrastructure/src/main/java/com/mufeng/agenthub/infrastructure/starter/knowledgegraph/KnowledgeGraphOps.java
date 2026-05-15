@@ -7,7 +7,7 @@ import java.util.Map;
  * 知识图谱操作接口
  * 提供知识图谱的通用操作能力，包括查询、写入、节点和关系管理
  *
- * @author System
+ * @author lith
  * @since 2025-09-28
  */
 public interface KnowledgeGraphOps {

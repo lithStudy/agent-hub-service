@@ -3,7 +3,7 @@ package com.mufeng.agenthub.infrastructure.starter.batchtask.enums;
 /**
  * 任务状态枚举
  *
- * @author System
+ * @author lith
  * @since 2025-01-27
  */
 public enum TaskStatus {

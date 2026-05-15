@@ -8,7 +8,7 @@ import java.util.List;
 /**
  * 删除校验结果VO
  *
- * @author System
+ * @author lith
  * @since 2025-01-03
  */
 @Data

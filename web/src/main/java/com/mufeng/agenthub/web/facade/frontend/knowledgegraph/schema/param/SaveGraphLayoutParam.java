@@ -9,7 +9,7 @@ import java.util.Map;
 /**
  * 保存图谱布局参数
  *
- * @author System
+ * @author lith
  * @since 2025-11-26
  */
 @Data

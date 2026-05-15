@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * 命名空间Mapper
  *
- * @author System
+ * @author lith
  * @since 2025-10-20
  */
 @Mapper

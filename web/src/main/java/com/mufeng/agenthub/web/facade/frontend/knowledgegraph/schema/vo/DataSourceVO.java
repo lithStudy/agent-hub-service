@@ -5,7 +5,7 @@ import lombok.Data;
 /**
  * 数据来源VO
  *
- * @author System
+ * @author lith
  * @since 2025-01-XX
  */
 @Data

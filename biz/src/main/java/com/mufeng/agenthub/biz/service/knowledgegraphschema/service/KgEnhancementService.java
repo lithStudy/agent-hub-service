@@ -26,7 +26,7 @@ import java.util.stream.Collectors;
 /**
  * 知识图谱增强服务 - 将原有的Graph节点逻辑转换为普通的业务方法
  *
- * @author System
+ * @author lith
  * @since 2025-09-28
  */
 @Slf4j

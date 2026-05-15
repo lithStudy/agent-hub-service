@@ -11,7 +11,7 @@ import java.util.List;
 /**
  * 方案生成和评估Facade接口
  *
- * @author System
+ * @author lith
  * @since 2025-10-13
  */
 public interface SolutionFacade {

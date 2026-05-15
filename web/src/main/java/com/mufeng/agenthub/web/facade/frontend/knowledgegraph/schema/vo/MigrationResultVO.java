@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 /**
  * 迁移结果VO
  *
- * @author System
+ * @author lith
  * @since 2025-11-28
  */
 @Data

@@ -18,7 +18,7 @@ import java.util.stream.Collectors;
  * 索引管理服务
  * 负责向量索引的创建、删除和维护
  * 
- * @author System
+ * @author lith
  * @since 2025-10-20
  */
 @Slf4j

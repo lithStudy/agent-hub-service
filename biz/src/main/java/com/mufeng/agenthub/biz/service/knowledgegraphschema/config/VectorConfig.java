@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Configuration;
 /**
  * 健康管理方案向量配置
  *
- * @author System
+ * @author lith
  * @since 2025-09-28
  */
 @Slf4j

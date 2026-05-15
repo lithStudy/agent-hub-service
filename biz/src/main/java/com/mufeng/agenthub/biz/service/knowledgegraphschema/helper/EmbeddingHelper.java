@@ -15,7 +15,7 @@ import java.util.Map;
 /**
  * 向量嵌入服务 - 使用text-embedding-v4模型生成向量
  *
- * @author System
+ * @author lith
  * @since 2025-09-28
  */
 @Slf4j

@@ -14,7 +14,7 @@ import java.util.Map;
 /**
  * 读取prompt工具类
  *
- * @author Jing
+ * @author lith
  * @since 2025-09-15
  */
 @Slf4j

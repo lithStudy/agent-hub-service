@@ -9,7 +9,7 @@ import lombok.Data;
  * 1. 有recordId：从审核记录表查询数据
  * 2. 无recordId：直接从图谱中查询数据（需要提供instanceName）
  *
- * @author System
+ * @author lith
  * @since 2025-11-25
  */
 @Data

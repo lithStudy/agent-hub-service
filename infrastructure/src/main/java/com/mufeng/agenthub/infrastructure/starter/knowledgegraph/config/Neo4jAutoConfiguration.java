@@ -20,7 +20,7 @@ import org.springframework.transaction.support.TransactionTemplate;
  * Neo4j自动配置类
  * 负责配置Neo4j驱动和客户端
  *
- * @author System
+ * @author lith
  * @since 2025-09-28
  */
 @Slf4j

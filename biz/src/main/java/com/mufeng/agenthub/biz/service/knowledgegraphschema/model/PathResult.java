@@ -7,7 +7,7 @@ import java.util.List;
 /**
  * 知识链路查询结果模型
  *
- * @author System
+ * @author lith
  * @since 2025-09-29
  */
 @Data

@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
  * MySQL脚本导入参数
  * 注意：当前版本中文件通过@RequestParam直接接收，此对象预留用于未来扩展
  *
- * @author System
+ * @author lith
  * @since 2025-01-21
  */
 @Data

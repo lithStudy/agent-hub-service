@@ -9,7 +9,7 @@ import jakarta.validation.constraints.NotNull;
 /**
  * 删除节点参数
  *
- * @author System
+ * @author lith
  * @since 2025-01-03
  */
 @Data

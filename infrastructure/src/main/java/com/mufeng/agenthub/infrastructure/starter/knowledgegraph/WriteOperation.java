@@ -10,7 +10,7 @@ import java.util.Map;
  * 写操作类
  * 用于批量写操作的参数封装
  *
- * @author System
+ * @author lith
  * @since 2025-09-28
  */
 @Data

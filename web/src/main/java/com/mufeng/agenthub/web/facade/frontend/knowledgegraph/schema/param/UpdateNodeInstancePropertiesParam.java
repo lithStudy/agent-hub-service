@@ -9,7 +9,7 @@ import java.util.Map;
 /**
  * 更新节点实例属性参数
  *
- * @author System
+ * @author lith
  * @since 2025-11-25
  */
 @Data

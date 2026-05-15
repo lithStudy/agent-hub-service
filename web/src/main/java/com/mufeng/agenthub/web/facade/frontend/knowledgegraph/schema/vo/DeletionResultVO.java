@@ -9,7 +9,7 @@ import java.util.Map;
 /**
  * 删除结果VO
  *
- * @author System
+ * @author lith
  * @since 2025-01-03
  */
 @Data

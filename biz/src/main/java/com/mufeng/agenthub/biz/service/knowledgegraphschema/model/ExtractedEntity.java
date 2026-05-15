@@ -5,7 +5,7 @@ import lombok.Data;
 /**
  * 提取的实体模型
  *
- * @author System
+ * @author lith
  * @since 2025-09-29
  */
 @Data

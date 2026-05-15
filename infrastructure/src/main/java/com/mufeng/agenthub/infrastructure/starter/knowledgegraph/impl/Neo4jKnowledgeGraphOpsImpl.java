@@ -17,7 +17,7 @@ import java.util.stream.Collectors;
  * 使用Spring Data Neo4j作为Neo4j的实现方式
  * 支持命名空间，自动为所有label添加namespace前缀（格式：namespace_LabelName）
  *
- * @author System
+ * @author lith
  * @since 2025-09-28
  */
 @Slf4j

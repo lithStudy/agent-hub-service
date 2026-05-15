@@ -13,7 +13,7 @@ import java.util.stream.Collectors;
  * 负责将Neo4j知识图谱数据导出为Cypher脚本格式
  * 使用MERGE语句确保增量插入时不会重复创建节点和关系
  *
- * @author System
+ * @author lith
  * @since 2025-01-21
  */
 @Slf4j

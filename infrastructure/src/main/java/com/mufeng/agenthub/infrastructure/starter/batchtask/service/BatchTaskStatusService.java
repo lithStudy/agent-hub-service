@@ -12,7 +12,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * 批量任务状态服务
  * 用于跟踪批量任务的执行状态
  *
- * @author System
+ * @author lith
  * @since 2025-01-27
  */
 @Slf4j

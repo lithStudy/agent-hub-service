@@ -5,7 +5,7 @@ import lombok.Getter;
 /**
  * 审核状态枚举
  * 
- * @author System
+ * @author lith
  * @since 2025-11-21
  */
 @Getter

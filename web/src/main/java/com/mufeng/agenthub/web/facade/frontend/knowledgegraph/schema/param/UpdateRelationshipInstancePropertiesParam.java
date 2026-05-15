@@ -8,7 +8,7 @@ import java.util.Map;
 /**
  * 更新关系实例属性参数
  *
- * @author System
+ * @author lith
  * @since 2025-01-27
  */
 @Data

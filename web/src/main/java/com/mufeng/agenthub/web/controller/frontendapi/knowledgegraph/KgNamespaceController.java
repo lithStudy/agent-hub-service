@@ -14,7 +14,7 @@ import java.util.Map;
 /**
  * 命名空间管理Controller
  *
- * @author System
+ * @author lith
  * @since 2025-10-20
  */
 @Slf4j

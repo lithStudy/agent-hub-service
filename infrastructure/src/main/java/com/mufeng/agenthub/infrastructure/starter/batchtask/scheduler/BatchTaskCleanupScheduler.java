@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
  * 批量任务清理调度器
  * 定时清理过期的批量任务
  *
- * @author System
+ * @author lith
  * @since 2025-01-27
  */
 @Slf4j

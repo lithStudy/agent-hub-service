@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
  * 知识图谱数据访问Repository
  * 统一封装所有Neo4j数据访问操作，提供领域对象级别的查询和持久化能力
  * 
- * @author System
+ * @author lith
  * @since 2025-10-20
  */
 @Slf4j

@@ -23,7 +23,7 @@ import java.util.stream.Collectors;
  * Scoped LLM精确匹配策略
  * 仅处理scope=true的实体，使用LLM进行精确匹配
  * 
- * @author System
+ * @author lith
  * @since 2025-10-14
  */
 @Slf4j

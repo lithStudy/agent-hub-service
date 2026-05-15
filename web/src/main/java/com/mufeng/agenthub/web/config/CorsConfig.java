@@ -11,7 +11,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 /**
  * CORS跨域配置 + 拦截器配置
  *
- * @author System
+ * @author lith
  * @since 2025-10-03
  */
 @Configuration

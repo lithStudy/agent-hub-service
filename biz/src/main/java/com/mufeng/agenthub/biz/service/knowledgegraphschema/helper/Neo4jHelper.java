@@ -25,7 +25,7 @@ import java.util.stream.Collectors;
  * 
  * 重构说明：内部实现已迁移到Repository和Service层，保持公共接口向后兼容
  *
- * @author System
+ * @author lith
  * @since 2025-09-27
  */
 @Slf4j

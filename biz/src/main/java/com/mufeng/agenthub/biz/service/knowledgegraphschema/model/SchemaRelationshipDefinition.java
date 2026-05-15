@@ -8,7 +8,7 @@ import java.util.Map;
 /**
  * 关系定义类 - 用于表示知识图谱中的关系定义
  *
- * @author System
+ * @author lith
  * @since 2025-09-27
  */
 @Data

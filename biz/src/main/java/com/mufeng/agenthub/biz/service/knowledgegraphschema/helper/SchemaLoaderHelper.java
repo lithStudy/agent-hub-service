@@ -29,7 +29,7 @@ import java.util.stream.Collectors;
  * 2. 缓存过期：配置缓存有效期，过期后自动重新加载
  * 3. 命名空间隔离：每个namespace独立缓存
  *
- * @author System
+ * @author lith
  * @since 2025-09-27
  */
 @Slf4j

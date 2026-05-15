@@ -11,7 +11,7 @@ import org.springframework.stereotype.Service;
 /**
  * 知识链路查询门面实现类
  *
- * @author System
+ * @author lith
  * @since 2025-09-29
  */
 @Slf4j

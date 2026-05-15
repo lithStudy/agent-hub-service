@@ -17,7 +17,7 @@ import java.util.Map;
 /**
  * 知识图谱增强控制器
  *
- * @author System
+ * @author lith
  * @since 2025-09-27
  */
 @Slf4j

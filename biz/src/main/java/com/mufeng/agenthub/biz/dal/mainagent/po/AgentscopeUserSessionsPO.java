@@ -1,4 +1,4 @@
-﻿package com.mufeng.agenthub.biz.dal.mainagent.po;
+package com.mufeng.agenthub.biz.dal.mainagent.po;
 
 import lombok.Data;
 

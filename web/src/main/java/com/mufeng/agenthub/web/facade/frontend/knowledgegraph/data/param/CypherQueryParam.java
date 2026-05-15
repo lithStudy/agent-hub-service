@@ -12,7 +12,7 @@ import java.util.Map;
 /**
  * Cypher查询参数
  *
- * @author System
+ * @author lith
  * @since 2025-01-XX
  */
 @Data
