@@ -276,6 +276,8 @@ mvn spring-boot:run -pl web
 
 **导航**：「智能查询」（默认首页）
 
+> **技术细节**（实体提取五种策略、Pipeline 责任链、Cypher 路径权重等）请参阅专题文档：**[智能查询技术方案](smart-query.md)**。
+
 ![自然语言查询与路径可视化](img/图谱智能查询.png)
 
 ### 8.1 使用步骤
@@ -419,6 +421,7 @@ Swagger：启动后访问 SpringDoc 文档（若已启用）查看完整 Param/V
 
 ## 14. 相关文档
 
+- [智能查询技术方案](smart-query.md) — 查询 Pipeline、策略与路径检索  
 - [本体设计理论](ontology-design-theory.md) — 方法论、原则与迭代案例  
 - [README](../README.md) — 项目概览与快速开始  
 - 系列文章 01–06（Obsidian）— 理论原文与更多细节  

@@ -1,6 +1,6 @@
 ﻿# Agent Hub Service — 领域知识图谱构建与 RAG 平台
 
-知识图谱（Knowledge Graph）本体设计工程：从蓝图与本体设计，到大模型辅助填充、多策略检索、方案生成与评估迭代。本仓库是公众号《沐风牧草》系列文章《知识图谱构建》的**可运行实现**，用于在 GitHub 上展示完整思路与实践路径。
+知识图谱（Knowledge Graph）本体设计工程：从蓝图与本体设计，到大模型辅助填充、多策略检索、方案生成与评估迭代。本仓库是公众号【沐风牧草】系列文章《知识图谱构建》的**可运行实现**，用于在 GitHub 上展示完整思路与实践路径。
 
 > 详细方法论与操作说明见 **[本体设计理论](docs/ontology-design-theory.md)** 与 **[使用指南](docs/usage-guide.md)**。
 
@@ -100,9 +100,10 @@ agent-hub-service/
 | 文档 | 内容 |
 |------|------|
 | [docs/ontology-design-theory.md](docs/ontology-design-theory.md) | 蓝图→本体方法论、慢病场景实践、与 GraphRAG/LightRAG 等对比、设计原则 |
+| [docs/smart-query.md](docs/smart-query.md) | **智能查询专题**：实体提取 Pipeline、五种策略、路径检索与调优 |
 | [docs/usage-guide.md](docs/usage-guide.md) | 命名空间、编辑器、生成/审核/溯源、智能查询、方案验证、配置与 API 索引 |
 
-系列文章（Obsidian 原文）覆盖理论到评估全生命周期，与本仓库互为补充。
+【沐风牧草】公众号《知识图谱构建》系列文章覆盖理论到评估全生命周期，与本仓库互为补充。
 
 ---
 
