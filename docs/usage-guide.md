@@ -188,6 +188,8 @@ mvn spring-boot:run -pl web
 
 ## 6. 实例与关系生成
 
+> **技术细节**（双层存储、向量去重、scope/description 与查询契约、关系 weight/reason 等）请参阅：**[数据插入技术方案](data-insertion.md)**。与查询的衔接见 **[智能查询技术方案](smart-query.md)**。
+
 ### 6.1 批量生成类实例
 
 **入口**：选中类 → 实例列表「编辑」→「批量更新节点实例」对话框。
@@ -422,6 +424,7 @@ Swagger：启动后访问 SpringDoc 文档（若已启用）查看完整 Param/V
 ## 14. 相关文档
 
 - [智能查询技术方案](smart-query.md) — 查询 Pipeline、策略与路径检索  
+- [数据插入技术方案](data-insertion.md) — 生成、审核、入库与查询前置契约  
 - [本体设计理论](ontology-design-theory.md) — 方法论、原则与迭代案例  
 - [README](../README.md) — 项目概览与快速开始  
 - 系列文章 01–06（Obsidian）— 理论原文与更多细节  

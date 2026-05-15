@@ -101,6 +101,7 @@ agent-hub-service/
 |------|------|
 | [docs/ontology-design-theory.md](docs/ontology-design-theory.md) | 蓝图→本体方法论、慢病场景实践、与 GraphRAG/LightRAG 等对比、设计原则 |
 | [docs/smart-query.md](docs/smart-query.md) | **智能查询专题**：实体提取 Pipeline、五种策略、路径检索与调优 |
+| [docs/data-insertion.md](docs/data-insertion.md) | **数据插入专题**：生成/审核/入库、向量与权重等查询前置处理 |
 | [docs/usage-guide.md](docs/usage-guide.md) | 命名空间、编辑器、生成/审核/溯源、智能查询、方案验证、配置与 API 索引 |
 
 【沐风牧草】公众号《知识图谱构建》系列文章覆盖理论到评估全生命周期，与本仓库互为补充。
